@@ -21,7 +21,7 @@ Built with **MySQL + Express** (`api/`) and **React + Vite** (`web/`) for MDIA 4
 **Accounts**
 - Sign up and sign in with JWT authentication. Adding, editing and deleting books are protected; browsing is public
 
-## Database (`abw_noted`)
+## Database (`abw_noted_project`)
 
 | Table | What it holds |
 |---|---|
@@ -33,8 +33,8 @@ Built with **MySQL + Express** (`api/`) and **React + Vite** (`web/`) for MDIA 4
 ## Running it locally (MAMP)
 
 1. Start MAMP. MySQL runs on port **8889**.
-2. In phpMyAdmin, create a database called `abw_noted` and import `api/abw_noted.sql`.
-3. Create a database user with all privileges on `abw_noted`, and add its details to `api/.env`:
+2. In phpMyAdmin, create a database called `abw_noted_project` and import `api/abw_noted.sql`.
+3. Create a database user with all privileges on `abw_noted_project`, and add its details to `api/.env`:
 
 ```
 DB_HOST=localhost
