@@ -1,0 +1,1657 @@
+/* ================================================
+   the noted. project — styles
+   colours and fonts match the Figma wireframes. they live in variables so a new era can re-skin the whole site from one spot
+   ================================================ */
+
+/* the two fonts are saved in src/assets/fonts and loaded here with @font-face */
+@font-face {
+	font-family: "intel-one-mono";
+	src: url("./assets/fonts/IntelOneMono-400.woff2") format("woff2");
+	font-weight: 400;
+}
+
+@font-face {
+	font-family: "intel-one-mono";
+	src: url("./assets/fonts/IntelOneMono-500.woff2") format("woff2");
+	font-weight: 500;
+}
+
+@font-face {
+	font-family: "intel-one-mono";
+	src: url("./assets/fonts/IntelOneMono-600.woff2") format("woff2");
+	font-weight: 600;
+}
+
+@font-face {
+	font-family: "jacquarda-bastarda";
+	src: url("./assets/fonts/JacquardaBastarda9-Regular.woff2") format("woff2");
+}
+
+:root {
+	--plum: #52052a;
+	--rose: #b4407c;
+	--pink: #e58bba;
+	--blue: #bce3fb;
+	--yellow: #eaec7b;
+	--paper: #f6fdff;
+	--white: #ffffff;
+	--cork: #dec19d;
+
+	--font-mono: "intel-one-mono", monospace;
+	--font-pixel: "jacquarda-bastarda", monospace;
+
+	--radius: 12px;
+	--max-width: 1160px;
+	/* the hard plum shadow is the Y2K sticker look from the wireframes */
+	--hard-shadow: 10px 10px 0 var(--plum);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: var(--font-mono);
+	font-weight: 500;
+	background: var(--paper);
+	color: var(--plum);
+	line-height: 1.5;
+}
+
+img {
+	max-width: 100%;
+	display: block;
+}
+
+a {
+	color: var(--rose);
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+/* keyboard focus has to be visible, so every interactive thing gets the same rose outline */
+:focus-visible {
+	outline: 3px solid var(--rose);
+	outline-offset: 3px;
+}
+
+/* hides text visually but keeps it for screen readers (used for form labels in the compact note form) */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* ---------- shared type ---------- */
+
+.pixel {
+	font-family: var(--font-pixel);
+	font-weight: 400;
+	line-height: 1.05;
+	margin: 0;
+}
+
+.section-title {
+	font-size: clamp(2.6rem, 6vw, 4.5rem);
+	text-align: center;
+}
+
+.section-intro {
+	max-width: 46rem;
+	margin: 0.75rem auto 2.5rem;
+	text-align: center;
+	font-size: 1.05rem;
+}
+
+.eyebrow {
+	margin: 0 0 0.5rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--rose);
+	text-align: center;
+}
+
+/* scroll-margin stops the sticky header from covering a section's title when the nav links jump to it */
+section[id] {
+	scroll-margin-top: 110px;
+}
+
+.section {
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: 6rem 1.25rem 0;
+}
+
+.page {
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: 3rem 1.25rem 6rem;
+	min-height: 60vh;
+}
+
+.page--narrow {
+	max-width: 34rem;
+	text-align: center;
+}
+
+/* ---------- buttons, pills, form messages ---------- */
+
+.button {
+	display: inline-block;
+	padding: 0.8rem 1.6rem;
+	border: 2px solid var(--plum);
+	border-radius: 999px;
+	background: transparent;
+	font-weight: 600;
+	text-decoration: none;
+	color: var(--plum);
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+	transform: translate(-2px, -2px);
+	box-shadow: 3px 3px 0 var(--plum);
+}
+
+.button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.button--primary {
+	background: var(--plum);
+	color: var(--yellow);
+}
+
+.button--light {
+	background: var(--yellow);
+	border-color: var(--yellow);
+}
+
+.button--ghost {
+	border-color: var(--pink);
+	color: var(--white);
+}
+
+.button--danger {
+	background: var(--rose);
+	border-color: var(--rose);
+	color: var(--white);
+}
+
+.button--small {
+	padding: 0.45rem 1rem;
+	font-size: 0.85rem;
+}
+
+.round-button {
+	width: 3.25rem;
+	height: 3.25rem;
+	border-radius: 50%;
+	border: 2px solid var(--plum);
+	background: var(--yellow);
+	color: var(--plum);
+	font-size: 1.4rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.pill {
+	display: inline-block;
+	padding: 0.3rem 0.9rem;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	background: var(--blue);
+	color: var(--plum);
+}
+
+.pill--pink {
+	background: var(--pink);
+}
+
+.form-error {
+	margin: 0.5rem 0;
+	padding: 0.75rem 1rem;
+	border-radius: 8px;
+	background: #fde4ef;
+	color: var(--plum);
+	list-style: none;
+	text-align: left;
+}
+
+.form-success {
+	margin: 1rem 0 0;
+	text-align: center;
+	font-weight: 600;
+	color: var(--rose);
+}
+
+.page-error {
+	max-width: var(--max-width);
+	margin: 2rem auto 0;
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	padding: 1rem 1.25rem 0;
+}
+
+.nav-pill {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 1rem;
+	max-width: 1340px;
+	margin: 0 auto;
+	padding: 0.35rem 1.5rem;
+	border-radius: 2rem;
+	background: var(--pink);
+}
+
+.nav-logo img {
+	width: 200px;
+	height: auto;
+}
+
+.nav-links {
+	display: flex;
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.nav-links--right {
+	justify-content: flex-end;
+	align-items: center;
+}
+
+.nav-links a {
+	color: var(--plum);
+	text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+	text-decoration: underline wavy var(--yellow);
+}
+
+.nav-button {
+	padding: 0.4rem 1rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--plum);
+	color: var(--yellow) !important;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* ---------- loader ---------- */
+
+.loader {
+	min-height: 80vh;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 1.5rem;
+	text-align: center;
+}
+
+.loader__logo {
+	margin: 0;
+	font-family: var(--font-pixel);
+	font-size: 5rem;
+}
+
+.loader__deck {
+	position: relative;
+	width: 220px;
+	height: 260px;
+}
+
+.loader__card {
+	position: absolute;
+	inset: 0 auto auto 30px;
+	width: 160px;
+	height: 248px;
+	animation: shuffle 1.2s ease-in-out infinite;
+}
+
+.loader__card--1 { --tilt: -10deg; animation-delay: 0s; }
+.loader__card--2 { --tilt: 8deg; animation-delay: 0.2s; }
+.loader__card--3 { --tilt: 0deg; animation-delay: 0.4s; }
+
+/* the riffle: each card slides out and back into the stack */
+@keyframes shuffle {
+	0%, 100% { transform: rotate(var(--tilt)) translateX(0); }
+	50% { transform: rotate(calc(var(--tilt) * -1)) translateX(40px); }
+}
+
+.loader__message {
+	margin: 0;
+	font-size: 1.4rem;
+	font-weight: 600;
+	color: var(--rose);
+}
+
+/* ---------- card back (used by the loader, the mood cards and the deck) ---------- */
+
+.card-back {
+	display: grid;
+	place-items: center;
+	border: 2px solid var(--rose);
+	border-radius: 10px;
+	background: var(--plum);
+	box-shadow: inset 0 0 0 6px var(--plum), inset 0 0 0 7px var(--rose);
+}
+
+.card-back img {
+	width: 55%;
+}
+
+.card-back__hint {
+	position: absolute;
+	bottom: 1.4rem;
+	font-size: 0.75rem;
+	color: var(--pink);
+}
+
+/* ---------- tarot card face ---------- */
+
+.tarot-card {
+	position: relative;
+	width: 220px;
+	aspect-ratio: 11 / 17;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.1rem 1rem;
+	border: 2px solid var(--rose);
+	border-radius: 10px;
+	background: var(--blue);
+	/* the thin inner border from the Figma component */
+	box-shadow: inset 0 0 0 7px var(--blue), inset 0 0 0 8px var(--rose);
+	text-align: center;
+}
+
+.tarot-card__numeral {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--rose);
+}
+
+/* the 160x160 art slot, scaled down with the card using percentages */
+.tarot-card__art {
+	width: 73%;
+	aspect-ratio: 1;
+	display: grid;
+	place-items: center;
+}
+
+.tarot-card__placeholder {
+	width: 45%;
+	opacity: 0.55;
+}
+
+.tarot-card__name {
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 0.85rem;
+}
+
+.tarot-card--small {
+	width: 140px;
+	padding: 0.7rem;
+}
+
+.tarot-card--small .tarot-card__name,
+.tarot-card--small .tarot-card__numeral {
+	font-size: 0.65rem;
+}
+
+.tarot-card--large {
+	width: min(320px, 80vw);
+	flex-shrink: 0;
+}
+
+/* ---------- welcome note ---------- */
+
+.welcome {
+	padding: 5rem 1.25rem 0;
+}
+
+.welcome__note {
+	position: relative;
+	max-width: 780px;
+	margin: 0 auto;
+	padding: 3.5rem clamp(1.5rem, 6vw, 4rem);
+	background: var(--white);
+	border: 1px solid rgba(82, 5, 42, 0.2);
+	border-radius: 4px;
+	box-shadow: 4px 10px 24px rgba(82, 5, 42, 0.12);
+	transform: rotate(-1.5deg);
+	font-size: 1.1rem;
+	line-height: 1.6;
+}
+
+.welcome__note .eyebrow {
+	text-align: left;
+}
+
+.welcome__title {
+	font-size: clamp(3rem, 8vw, 4.5rem);
+	margin-bottom: 0.5rem;
+}
+
+.welcome__sign {
+	color: var(--rose);
+	font-weight: 400;
+}
+
+.welcome__cue {
+	display: block;
+	width: fit-content;
+	margin: 3rem auto 0;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--rose);
+	text-decoration: none;
+}
+
+.washi {
+	position: absolute;
+	width: 150px;
+	height: 42px;
+	opacity: 0.85;
+	border: 2px dashed rgba(255, 255, 255, 0.9);
+}
+
+
+.washi--pink {
+	bottom: 0.5rem;
+	left: -3.5rem;
+	background: var(--pink);
+	transform: rotate(38deg);
+}
+
+.washi--blue {
+	top: -0rem;
+	right: -3.5rem;
+	background: var(--blue);
+	transform: rotate(35deg);
+}
+
+.sticker {
+	position: absolute;
+	right: -2.5rem;
+	bottom: -2.5rem;
+	width: 8.5rem;
+	height: 8.5rem;
+	display: grid;
+	place-content: center;
+	border: 2px solid var(--plum);
+	border-radius: 50%;
+	background: var(--yellow);
+	font-weight: 600;
+	text-align: center;
+	line-height: 1.25;
+	transform: rotate(10deg);
+}
+
+/* ---------- the looking glass era ---------- */
+
+.era__panel {
+	padding: 4rem clamp(1.25rem, 5vw, 4rem);
+	border: 2px solid var(--plum);
+	border-radius: 24px;
+	background: var(--white);
+	box-shadow: var(--hard-shadow);
+	text-align: center;
+}
+
+.era__title-wrap {
+	position: relative;
+	display: grid;
+	place-items: center;
+	margin: 1rem 0;
+}
+
+.era__starburst {
+	position: absolute;
+	width: min(100%, 900px);
+	height: 100%;
+	object-fit: fill;
+}
+
+.era__title {
+	position: relative;
+	font-size: clamp(2.6rem, 7.5vw, 5.4rem);
+	padding: 2rem 0;
+}
+
+.era__tagline {
+	max-width: 40rem;
+	margin: 0 auto 0.5rem;
+	font-size: 1.25rem;
+}
+
+.era__hint {
+	margin: 0 0 3rem;
+	color: var(--rose);
+}
+
+.era__moods {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 3rem;
+	margin: 0 0 2rem;
+	padding: 0;
+	list-style: none;
+}
+
+.mood {
+	width: 250px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.25rem;
+}
+
+.mood__caption {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.mood__caption p {
+	margin: 0;
+	font-size: 0.9rem;
+	font-weight: 400;
+}
+
+.mood__card-name {
+	font-size: 2.4rem;
+}
+
+.mood__books {
+	color: var(--rose);
+}
+
+/* the 3D flip: the front and back sit on top of each other and the inner part rotates 180deg */
+.flip-card {
+	width: 220px;
+	aspect-ratio: 11 / 17;
+	padding: 0;
+	border: 0;
+	background: none;
+	perspective: 1000px;
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+.flip-card:hover {
+	transform: translateY(-8px);
+}
+
+.flip-card__inner {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	transition: transform 0.6s ease;
+	transform-style: preserve-3d;
+}
+
+.flip-card--flipped .flip-card__inner {
+	transform: rotateY(180deg);
+}
+
+.flip-card__face {
+	position: absolute;
+	inset: 0;
+	backface-visibility: hidden;
+}
+
+.flip-card__front {
+	transform: rotateY(180deg);
+}
+
+/* the active filter card glows so it's obvious which mood is filtering the deck */
+.mood--active .flip-card {
+	filter: drop-shadow(0 0 14px var(--pink));
+}
+
+/* ---------- the deck ---------- */
+
+.deck__fan {
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	margin: 0;
+	padding: 3rem 0 2rem;
+	list-style: none;
+	min-height: 440px;
+}
+
+.deck__slot {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	/* the cards overlap like a hand of cards */
+	margin: 0 -1.25rem;
+	/* the tilt itself is set with an inline style in BookDeck.jsx */
+	transform-origin: bottom center;
+}
+
+.deck-card {
+	position: relative;
+	width: 200px;
+	aspect-ratio: 11 / 17;
+	padding: 0;
+	border: 0;
+	background: none;
+	perspective: 1000px;
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+/* hover and keyboard focus lift the card above its neighbours */
+.deck-card:hover,
+.deck-card:focus-visible {
+	transform: translateY(-24px);
+	z-index: 5;
+}
+
+.deck-card__inner {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	transition: transform 0.6s ease;
+	transform-style: preserve-3d;
+}
+
+.deck-card--revealed .deck-card__inner {
+	transform: rotateY(180deg);
+}
+
+.deck-card__face {
+	position: absolute;
+	inset: 0;
+	backface-visibility: hidden;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.deck-card__front {
+	transform: rotateY(180deg);
+	border: 2px solid var(--rose);
+}
+
+.deck-card__front img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.callout {
+	position: absolute;
+	left: 50%;
+	top: -3.4rem;
+	transform: translateX(-50%);
+	padding: 0.45rem 0.9rem;
+	border-radius: 8px;
+	background: var(--plum);
+	color: var(--white);
+	font-size: 0.85rem;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+/* the little triangle under the callout bubble */
+.callout::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: -8px;
+	transform: translateX(-50%);
+	border: 8px solid transparent;
+	border-bottom: 0;
+	border-top-color: var(--plum);
+}
+
+.deck-card:hover .callout,
+.deck-card:focus-visible .callout {
+	opacity: 1;
+}
+
+.deck__revealed {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.deck__revealed-link {
+	padding: 0.45rem 1rem;
+	border: 2px solid var(--plum);
+	border-radius: 999px;
+	background: var(--white);
+	font-size: 0.85rem;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.deck__revealed-link strong {
+	margin-right: 0.35rem;
+}
+
+.deck__revealed-link:hover {
+	background: var(--blue);
+}
+
+/* ---------- book modal ---------- */
+
+.modal-container {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	display: grid;
+	/* "safe" keeps a tall modal from being pushed off the top of the screen where it can't be scrolled to */
+	place-items: safe center;
+	padding: 2.5rem 1.5rem;
+	overflow-y: auto;
+	background: rgba(246, 253, 255, 0.75);
+	backdrop-filter: blur(6px);
+}
+
+.modal-container--book {
+	grid-template-columns: auto minmax(0, 980px) auto;
+	gap: 1.5rem;
+	justify-content: center;
+}
+
+.book-modal {
+	position: relative;
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+	border-radius: var(--radius);
+	background: var(--plum);
+	color: var(--white);
+}
+
+.modal-close {
+	position: absolute;
+	top: -1.2rem;
+	right: -1.2rem;
+}
+
+.book-modal__loading {
+	font-size: 1.2rem;
+	text-align: center;
+}
+
+.book-modal__top {
+	display: grid;
+	grid-template-columns: minmax(0, 300px) 1fr;
+	gap: 2rem;
+}
+
+.book-modal__cover {
+	width: 100%;
+	border-radius: 4px;
+}
+
+.book-modal__details {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.book-modal__title {
+	padding: 0.4rem 1.25rem;
+	border-radius: 16px;
+	background: var(--rose);
+	color: var(--yellow);
+	font-size: clamp(2rem, 4vw, 2.8rem);
+	text-align: center;
+}
+
+.book-modal__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 0.85rem;
+	color: var(--pink);
+}
+
+.breakdown {
+	padding: 1.4rem;
+	border: 2px solid var(--white);
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-weight: 400;
+}
+
+.breakdown p {
+	margin: 0 0 0.75rem;
+}
+
+.breakdown__title {
+	margin: 0 0 0.75rem;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.breakdown__genre {
+	color: var(--pink);
+}
+
+.breakdown__verdict {
+	color: var(--yellow);
+}
+
+.notes-readout {
+	margin-top: 1.75rem;
+	padding: 1.5rem;
+	border: 2px solid var(--pink);
+	border-radius: 8px;
+}
+
+.notes-readout__title {
+	margin: 0 0 1.25rem;
+	text-transform: uppercase;
+}
+
+.notes-readout__title span {
+	margin-left: 0.5rem;
+	font-size: 0.85rem;
+	font-weight: 400;
+	text-transform: none;
+	color: var(--pink);
+}
+
+.notes-readout__body {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: center;
+}
+
+.stat-chips {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.stat-chip {
+	padding: 0.75rem 1rem;
+	border: 2px solid var(--pink);
+	border-radius: var(--radius);
+}
+
+.stat-chip dt {
+	font-size: 0.7rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: var(--pink);
+}
+
+.stat-chip dd {
+	margin: 0.2rem 0 0;
+}
+
+.moodboard {
+	margin: 1.5rem 0 0;
+}
+
+.moodboard img {
+	width: 100%;
+	border-radius: 8px;
+	border: 2px solid var(--pink);
+	transition: transform 0.2s ease;
+}
+
+.moodboard a:hover img {
+	transform: scale(1.01);
+}
+
+.moodboard figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.8rem;
+	text-align: center;
+	color: var(--pink);
+}
+
+.recovery {
+	margin-top: 1.5rem;
+}
+
+.recovery__label {
+	display: flex;
+	justify-content: space-between;
+	margin: 0 0 0.5rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: var(--pink);
+}
+
+.recovery__label span:last-child {
+	color: var(--yellow);
+	text-transform: none;
+}
+
+.recovery__meter {
+	display: grid;
+	grid-template-columns: repeat(10, 1fr);
+	gap: 6px;
+}
+
+.recovery__meter span {
+	height: 14px;
+	border-radius: 3px;
+	background: rgba(229, 139, 186, 0.25);
+}
+
+.recovery__meter .is-filled {
+	background: var(--yellow);
+}
+
+.recovery__note {
+	margin: 0.6rem 0 0;
+	font-size: 0.8rem;
+	color: var(--pink);
+}
+
+.book-modal__hint {
+	margin: 1.5rem 0 0;
+	font-size: 0.8rem;
+	text-align: center;
+	color: var(--pink);
+}
+
+/* ---------- quiz ---------- */
+
+.quiz__card,
+.quiz__result {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 2rem;
+	border-radius: 20px;
+}
+
+.quiz__card {
+	border: 2px solid var(--plum);
+	background: var(--white);
+}
+
+.quiz__card .eyebrow {
+	text-align: left;
+}
+
+.quiz__progress {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+	margin-bottom: 1.5rem;
+}
+
+.quiz__progress span {
+	height: 8px;
+	border-radius: 4px;
+	background: var(--blue);
+}
+
+.quiz__progress .is-done {
+	background: var(--rose);
+}
+
+.quiz__options {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.quiz__question {
+	margin-bottom: 1rem;
+	font-size: 1.5rem;
+	font-weight: 600;
+}
+
+.quiz__option {
+	display: block;
+	padding: 0.9rem 1.4rem;
+	border: 2px solid var(--plum);
+	border-radius: var(--radius);
+	cursor: pointer;
+}
+
+.quiz__option input {
+	margin-right: 0.5rem;
+	accent-color: var(--plum);
+}
+
+.quiz__option:hover {
+	background: var(--paper);
+}
+
+.quiz__option.is-picked {
+	background: var(--pink);
+}
+
+.quiz__nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+.quiz__result {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	background: var(--plum);
+	color: var(--white);
+	text-align: center;
+}
+
+.quiz__result p {
+	margin: 0;
+}
+
+.quiz__result-title {
+	font-size: clamp(2.6rem, 7vw, 4rem);
+	color: var(--yellow);
+}
+
+.quiz__blurb {
+	max-width: 26rem;
+}
+
+.quiz__result .quiz__nav {
+	justify-content: center;
+}
+
+/* ---------- curator ---------- */
+
+.curator {
+	display: flex;
+	align-items: center;
+	gap: 4rem;
+}
+
+.curator__copy {
+	font-size: 1.05rem;
+}
+
+.curator__copy .eyebrow,
+.curator__copy .section-title {
+	text-align: left;
+}
+
+.curator__creds {
+	padding-left: 1.2rem;
+	font-weight: 400;
+	line-height: 1.8;
+}
+
+.curator__sign {
+	color: var(--rose);
+}
+
+/* ---------- note wall ---------- */
+
+.corkboard {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.75rem;
+	margin: 0;
+	padding: 2.5rem 1.5rem;
+	border: 2px solid var(--plum);
+	border-radius: 20px;
+	background: var(--cork);
+	list-style: none;
+}
+
+.sticky {
+	position: relative;
+	width: 200px;
+	min-height: 200px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 1.75rem 1.25rem 1.25rem;
+	box-shadow: 2px 5px 8px rgba(0, 0, 0, 0.18);
+	overflow-wrap: anywhere;
+}
+
+/* the push pin */
+.sticky::before {
+	content: "";
+	position: absolute;
+	top: -8px;
+	left: 50%;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--rose);
+	transform: translateX(-50%);
+}
+
+.sticky p {
+	margin: 0;
+}
+
+.sticky--yellow { background: var(--yellow); }
+.sticky--pink { background: var(--pink); }
+.sticky--blue { background: var(--blue); }
+
+.sticky__sign {
+	font-size: 0.85rem;
+	font-weight: 400;
+	color: var(--rose);
+}
+
+.note-form {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+.note-form input[type="text"],
+.owl-form input,
+.auth-card input,
+.book-form input,
+.book-form select,
+.book-form textarea,
+.desk__filter select {
+	padding: 0.8rem 1.1rem;
+	border: 2px solid var(--plum);
+	border-radius: var(--radius);
+	background: var(--white);
+}
+
+#note-body {
+	flex: 1 1 320px;
+	max-width: 460px;
+}
+
+#note-signature {
+	flex: 0 1 220px;
+}
+
+.colour-picker {
+	display: flex;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.colour-dot {
+	width: 30px;
+	height: 30px;
+	border: 2px solid var(--plum);
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.colour-dot input {
+	position: absolute;
+	opacity: 0;
+}
+
+.colour-dot--yellow { background: var(--yellow); }
+.colour-dot--pink { background: var(--pink); }
+.colour-dot--blue { background: var(--blue); }
+
+/* is-picked is added in NoteWall.jsx to the colour that's selected */
+.colour-dot.is-picked {
+	box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--plum);
+}
+
+.colour-dot:focus-within {
+	outline: 3px solid var(--rose);
+	outline-offset: 4px;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+	margin-top: 8rem;
+	background: var(--pink);
+}
+
+.marquee {
+	overflow: hidden;
+	background: var(--plum);
+	color: var(--yellow);
+	font-weight: 600;
+}
+
+/* the text is in there twice, so sliding it left by exactly half makes a seamless loop */
+.marquee__track {
+	display: flex;
+	width: max-content;
+	margin: 0;
+	padding: 0.7rem 0;
+	white-space: pre;
+	animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+	from { transform: translateX(0); }
+	to { transform: translateX(-50%); }
+}
+
+.footer-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.75rem;
+	padding: 3rem 1.25rem 2rem;
+	text-align: center;
+}
+
+.owl-form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.owl-form__row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+.owl-form input {
+	width: min(340px, 100%);
+}
+
+.owl-message {
+	font-weight: 600;
+}
+
+.footer-credit {
+	margin: 0;
+	font-size: 0.75rem;
+}
+
+/* ---------- forms, modals, auth ---------- */
+
+.modal {
+	position: relative;
+	width: min(920px, 100%);
+	padding: 2.25rem;
+	border: 2px solid var(--plum);
+	border-radius: 20px;
+	background: var(--white);
+	box-shadow: var(--hard-shadow);
+}
+
+.modal--small {
+	width: min(480px, 100%);
+	text-align: center;
+}
+
+.modal__title {
+	margin-bottom: 1.25rem;
+	font-size: 2.4rem;
+}
+
+.modal__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 1.25rem;
+}
+
+.book-form {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: 2rem;
+}
+
+.book-form label,
+.auth-card label {
+	display: block;
+	margin: 0.85rem 0 0.3rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.book-form__fields input,
+.book-form__fields select,
+.book-form__fields textarea {
+	width: 100%;
+}
+
+.book-form__cover img,
+.book-form__no-cover {
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
+.book-form__no-cover {
+	display: grid;
+	place-items: center;
+	border: 2px dashed var(--rose);
+	color: var(--rose);
+}
+
+.book-form__cover input {
+	width: 100%;
+	font-size: 0.8rem;
+}
+
+.book-form__row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+}
+
+.book-form__notes {
+	margin: 1.25rem 0;
+	padding: 0.5rem 1.25rem 1.25rem;
+	border: 2px solid var(--pink);
+	border-radius: var(--radius);
+}
+
+.book-form__notes legend {
+	padding: 0 0.5rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: var(--rose);
+}
+
+.auth-card {
+	padding: 2.5rem 2rem;
+	border: 2px solid var(--plum);
+	border-radius: 20px;
+	background: var(--white);
+	box-shadow: var(--hard-shadow);
+	text-align: left;
+}
+
+.auth-card .eyebrow,
+.auth-card .section-title {
+	text-align: center;
+}
+
+.auth-card .section-title {
+	font-size: 2.8rem;
+	margin-bottom: 1rem;
+}
+
+.auth-card input {
+	width: 100%;
+}
+
+.auth-card .button {
+	width: 100%;
+	margin-top: 1.5rem;
+}
+
+.auth-card__switch {
+	text-align: center;
+	font-size: 0.9rem;
+}
+
+/* ---------- curator's desk ---------- */
+
+.desk__header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 1rem;
+}
+
+.desk__header .eyebrow,
+.desk__header .section-title {
+	text-align: left;
+}
+
+.desk__controls {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin: 2rem 0;
+}
+
+.toggle {
+	display: inline-flex;
+	padding: 4px;
+	border: 2px solid var(--plum);
+	border-radius: 999px;
+}
+
+.toggle button {
+	padding: 0.5rem 1.2rem;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.toggle .is-on {
+	background: var(--plum);
+	color: var(--yellow);
+}
+
+.desk__filter {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-weight: 600;
+}
+
+.desk__empty {
+	text-align: center;
+	color: var(--rose);
+}
+
+.desk__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 1.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.desk-card {
+	display: flex;
+	flex-direction: column;
+	padding: 1rem;
+	border: 2px solid var(--plum);
+	border-radius: 16px;
+	background: var(--white);
+}
+
+.desk-card img {
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
+.desk-card__info {
+	flex: 1;
+	padding: 0.75rem 0;
+}
+
+.desk-card__info p {
+	margin: 0.25rem 0 0.75rem;
+	font-size: 0.9rem;
+	font-weight: 400;
+}
+
+.desk-card__title {
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+.desk-card__actions {
+	display: flex;
+	gap: 0.5rem;
+}
+
+/* ================================================
+   responsive: tablet and down
+   ================================================ */
+
+@media (max-width: 900px) {
+	.nav-pill {
+		grid-template-columns: 1fr auto;
+	}
+
+	/* the section links are hidden on small screens so the logo and sign in button have room */
+	.nav-links--left {
+		display: none;
+	}
+
+	.nav-logo img {
+		width: 150px;
+	}
+
+	/* the fan turns into a wrapped grid, because tilted overlapping cards get too small to tap on a phone */
+	.deck__fan {
+		flex-wrap: wrap;
+		gap: 2.5rem 1.25rem;
+		min-height: 0;
+	}
+
+	/* !important is needed to beat the inline tilt style from BookDeck.jsx */
+	.deck__slot {
+		margin: 0;
+		transform: none !important;
+	}
+
+	.deck-card {
+		width: 150px;
+	}
+
+	.curator {
+		flex-direction: column;
+		gap: 2.5rem;
+	}
+
+	.modal-container--book {
+		grid-template-columns: 1fr;
+		align-items: start;
+	}
+
+	/* the arrows move to the bottom corners of the screen on small screens */
+	.modal-arrow {
+		position: fixed;
+		bottom: 1rem;
+		z-index: 2;
+	}
+
+	.modal-arrow--prev { left: 1rem; }
+	.modal-arrow--next { right: 1rem; }
+
+	.modal-close {
+		top: 0.75rem;
+		right: 0.75rem;
+	}
+
+	.book-modal__top,
+	.notes-readout__body,
+	.book-form {
+		grid-template-columns: 1fr;
+	}
+
+	.book-modal__cover,
+	.book-form__cover {
+		max-width: 260px;
+		margin: 0 auto;
+	}
+
+	.notes-readout__body .tarot-card {
+		margin: 0 auto;
+	}
+
+	.washi--pink { left: -1rem; }
+	.washi--blue { right: -0.5rem; }
+	.sticker { right: -0.75rem; bottom: -3rem; width: 7rem; height: 7rem; font-size: 0.85rem; }
+}
+
+@media (max-width: 520px) {
+	.stat-chips,
+	.book-form__row {
+		grid-template-columns: 1fr;
+	}
+
+	.deck-card {
+		width: 130px;
+	}
+
+	.flip-card,
+	.tarot-card {
+		width: 200px;
+	}
+}
+
+/* people who turn off motion in their system settings get no marquee, shuffle or flips */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}
